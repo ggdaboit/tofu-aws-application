@@ -20,16 +20,6 @@ variable "aws_account_id" {
   }
 }
 
-variable "stack_prefix" {
-  description = "Scope/type of this infra stack (e.g., internal, customer, shared, core). Used for state key organization."
-  type        = string
-
-  validation {
-    condition     = length(trimspace(var.stack_prefix)) > 0
-    error_message = "stack_prefix must be a non-empty string."
-  }
-}
-
 variable "resource_prefix" {
   description = "Prefix uniquely identifies application environment resources. Needs to be unique per AWS (sub) account."
   type        = string
@@ -365,7 +355,7 @@ variable "create_kubernetes_resources" {
 }
 
 variable "valkey_endpoint" {
-  description = "Valkey endpoint URL for AppServer to connect to Valkey service."
+  description = "Valkey endpoint URL for Backend to connect to Valkey service."
   type        = string
 
   validation {

@@ -50,7 +50,6 @@ module "app" {
   # General
   aws_account_id  = var.aws_account_id
   aws_region      = var.aws_region
-  stack_prefix    = var.stack_prefix
   resource_prefix = var.resource_prefix
   environment     = var.environment
 
@@ -158,7 +157,6 @@ module "app" {
   # General
   aws_account_id  = var.aws_account_id
   aws_region      = var.aws_region
-  stack_prefix    = var.stack_prefix
   resource_prefix = var.resource_prefix
   environment     = var.environment
 
@@ -269,7 +267,6 @@ module "app" {
   # General
   aws_account_id  = var.aws_account_id
   aws_region      = var.aws_region
-  stack_prefix    = var.stack_prefix
   resource_prefix = var.resource_prefix
   environment     = var.environment
 
@@ -430,7 +427,6 @@ module "app" {
   # General
   aws_account_id  = var.aws_account_id
   aws_region      = var.aws_region
-  stack_prefix    = var.stack_prefix
   resource_prefix = var.resource_prefix
   environment     = var.environment
 
@@ -589,7 +585,6 @@ module "app" {
   # General
   aws_account_id  = var.aws_account_id
   aws_region      = var.aws_region
-  stack_prefix    = var.stack_prefix
   resource_prefix = var.resource_prefix
   environment     = var.environment
 
@@ -779,7 +774,6 @@ module "app" {
 | <a name="input_secrets_manager_secrets"></a> [secrets\_manager\_secrets](#input\_secrets\_manager\_secrets) | Additional Secrets Manager secrets to create. This map is merged on top of the default RDS user secrets. | <pre>map(object({<br/>    name                    = string<br/>    description             = optional(string)<br/>    secret_string           = string<br/>    recovery_window_in_days = optional(number, 0)<br/>    ignore_secret_changes   = optional(bool, true)<br/>    kms_key_id              = optional(string)<br/>    tags                    = optional(map(string), {})<br/>    rotation = optional(object({<br/>      enabled             = optional(bool, false)<br/>      lambda_arn          = string<br/>      schedule_expression = string<br/>      duration            = optional(string, "1h")<br/>      rotate_immediately  = optional(bool, false)<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_security_groups"></a> [security\_groups](#input\_security\_groups) | Additional security groups to create. This map is merged on top of the default rds\_primary and ecs\_services groups. | <pre>map(object({<br/>    name            = string<br/>    description     = string<br/>    vpc_id          = string<br/>    use_name_prefix = optional(bool, false)<br/>    ingress_with_cidr_blocks = optional(list(object({<br/>      from_port   = number<br/>      to_port     = number<br/>      protocol    = string<br/>      description = optional(string)<br/>      cidr_blocks = string<br/>    })), [])<br/>    egress_with_cidr_blocks = optional(list(object({<br/>      from_port   = number<br/>      to_port     = number<br/>      protocol    = string<br/>      description = optional(string)<br/>      cidr_blocks = string<br/>    })), [])<br/>    tags = optional(map(string), {})<br/>  }))</pre> | `{}` | no |
 | <a name="input_ssm_parameters"></a> [ssm\_parameters](#input\_ssm\_parameters) | Additional SSM parameters to create. This map is merged on top of the default rds\_config parameter. | <pre>map(object({<br/>    name            = string<br/>    description     = optional(string)<br/>    type            = optional(string, "String")<br/>    value           = string<br/>    overwrite       = optional(bool, true)<br/>    tier            = optional(string)<br/>    key_id          = optional(string)<br/>    allowed_pattern = optional(string)<br/>    data_type       = optional(string)<br/>    tags            = optional(map(string), {})<br/>  }))</pre> | `{}` | no |
-| <a name="input_stack_prefix"></a> [stack\_prefix](#input\_stack\_prefix) | Scope/type of this infra stack (e.g., internal, customer, shared, core). Used for state key organization. | `string` | n/a | yes |
 | <a name="input_step_functions_rds_dump_state_machine_arn"></a> [step\_functions\_rds\_dump\_state\_machine\_arn](#input\_step\_functions\_rds\_dump\_state\_machine\_arn) | Step Functions state machine ARN used by the RDS dump automation Lambda. | `string` | `""` | no |
 | <a name="input_valkey_endpoint"></a> [valkey\_endpoint](#input\_valkey\_endpoint) | Valkey endpoint URL for the application to connect to the Valkey service. | `string` | n/a | yes |
 | <a name="input_valkey_security_group_id"></a> [valkey\_security\_group\_id](#input\_valkey\_security\_group\_id) | Security group ID of the existing Valkey cluster used to allow ingress from ECS services. | `string` | `null` | no |
